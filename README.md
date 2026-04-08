@@ -1,60 +1,60 @@
 # 🐄 Cattle Monitoring System Backend
 
-소 모니터링 프로토타입 시스템의 백엔드 API 서버입니다.
+Backend API server for a prototype cattle monitoring system.
 
-## 🛠 기술 스택
+## 🛠 Tech Stack
 
-- **Node.js** + **Express.js** - 서버 프레임워크
-- **MongoDB** + **Mongoose** - 데이터베이스
-- **Multer** - 파일 업로드 처리
-- **Axios** - 외부 API 통신
-- **JWT** - 인증 토큰
-- **OpenWeatherMap API** - 날씨 정보
-- **Roboflow API** - AI 비디오 분석 (모킹)
+- **Node.js** + **Express.js** - server framework
+- **MongoDB** + **Mongoose** - database
+- **Multer** - file upload handling
+- **Axios** - external API communication
+- **JWT** - authentication token
+- **OpenWeatherMap API** - weather data
+- **Roboflow API** - AI video analysis (mocked)
 
-## 📁 프로젝트 구조
+## 📁 Project Structure
 
 ```
 Backend/
-├── controllers/          # 비즈니스 로직
+├── controllers/          # Business logic
 │   ├── uploadController.js
 │   └── analysisController.js
-├── middleware/           # 미들웨어
+├── middleware/           # Middleware
 │   ├── auth.js
 │   └── errorHandler.js
-├── models/              # MongoDB 스키마
+├── models/               # MongoDB schemas
 │   ├── Video.js
 │   └── Alert.js
-├── routes/              # API 라우터
+├── routes/               # API routes
 │   ├── auth.js
 │   ├── upload.js
 │   ├── weather.js
 │   ├── analysis.js
 │   └── soundCheck.js
-├── services/            # 외부 서비스 통합
+├── services/             # External service integrations
 │   ├── roboflowService.js
 │   └── weatherService.js
-├── utils/               # 유틸리티
+├── utils/                # Utilities
 │   └── logger.js
-├── uploads/             # 업로드된 파일 저장소
-├── logs/                # 로그 파일
-├── server.js            # 메인 서버 파일
+├── uploads/              # Uploaded file storage
+├── logs/                 # Log files
+├── server.js             # Main server file
 ├── package.json
 └── README.md
 ```
 
-## 🚀 설치 및 실행
+## 🚀 Installation and Run
 
-### 1. 의존성 설치
+### 1. Install dependencies
 
 ```bash
 cd Backend
 npm install
 ```
 
-### 2. 환경 변수 설정
+### 2. Configure environment variables
 
-`.env` 파일을 생성하고 다음 변수들을 설정하세요:
+Create a `.env` file and set the following variables:
 
 ```env
 # Server Configuration
@@ -81,171 +81,171 @@ MAX_FILE_SIZE=100MB
 UPLOAD_PATH=./uploads
 ```
 
-### 3. MongoDB 실행
+### 3. Start MongoDB
 
-MongoDB가 로컬에서 실행 중인지 확인하세요:
+Make sure MongoDB is running locally:
 
 ```bash
-# MongoDB 시작 (macOS)
+# Start MongoDB (macOS)
 brew services start mongodb-community
 
-# 또는 Docker 사용
+# Or use Docker
 docker run -d -p 27017:27017 --name mongodb mongo:latest
 ```
 
-### 4. 서버 실행
+### 4. Run the server
 
 ```bash
-# 개발 모드
+# Development mode
 npm run dev
 
-# 프로덕션 모드
+# Production mode
 npm start
 ```
 
-서버가 `http://localhost:5000`에서 실행됩니다.
+The server runs at `http://localhost:5000`.
 
-## 📡 API 엔드포인트
+## 📡 API Endpoints
 
-### 🔐 인증
+### 🔐 Authentication
 
-- `POST /api/auth` - 패스워드 인증
+- `POST /api/auth` - password authentication
 
-### 📹 비디오 업로드
+### 📹 Video Upload
 
-- `POST /api/upload` - 비디오 업로드 및 분석
-- `GET /api/upload` - 업로드된 비디오 목록
-- `DELETE /api/upload/:videoId` - 비디오 삭제
+- `POST /api/upload` - upload video and run analysis
+- `GET /api/upload` - get uploaded video list
+- `DELETE /api/upload/:videoId` - delete a video
 
-### 🌤️ 날씨 정보
+### 🌤️ Weather
 
-- `GET /api/weather?lat=xx&lon=yy` - 현재 날씨 정보
-- `GET /api/weather/forecast?lat=xx&lon=yy` - 날씨 예보
-- `GET /api/weather/alerts?lat=xx&lon=yy` - 날씨 경고
+- `GET /api/weather?lat=xx&lon=yy` - current weather information
+- `GET /api/weather/forecast?lat=xx&lon=yy` - weather forecast
+- `GET /api/weather/alerts?lat=xx&lon=yy` - weather alerts
 
-### 📊 분석 결과
+### 📊 Analysis Results
 
-- `GET /api/analysis/:videoId` - 특정 비디오 분석 결과
-- `GET /api/analysis/summary` - 분석 결과 요약
-- `GET /api/analysis/patterns` - 이상 행동 패턴
-- `GET /api/analysis/tracking` - 소 개체 수 추적
+- `GET /api/analysis/:videoId` - analysis result for a specific video
+- `GET /api/analysis/summary` - summary of analysis results
+- `GET /api/analysis/patterns` - abnormal behavior patterns
+- `GET /api/analysis/tracking` - cattle count tracking
 
-### 🔊 사운드 체크 (미래 기능)
+### 🔊 Sound Check (Future Feature)
 
-- `POST /api/sound-check` - 오디오 분석
-- `GET /api/sound-check/status` - 기능 상태 확인
+- `POST /api/sound-check` - audio analysis
+- `GET /api/sound-check/status` - feature status
 
-### 🏥 헬스 체크
+### 🏥 Health Check
 
-- `GET /api/health` - 서버 상태 확인
+- `GET /api/health` - server status
 
-## 🔧 주요 기능
+## 🔧 Key Features
 
-### 1. 비디오 업로드 및 AI 분석
+### 1. Video Upload and AI Analysis
 
-- 다양한 비디오 형식 지원 (MP4, AVI, MOV, WMV, FLV, WebM, MKV)
-- 파일 크기 제한 (기본 100MB)
-- Roboflow AI 모델을 통한 소 감지 및 이상 행동 분석
-- 비동기 처리로 빠른 응답
+- Supports multiple video formats (MP4, AVI, MOV, WMV, FLV, WebM, MKV)
+- File size limit (default: 100MB)
+- Cattle detection and abnormal behavior analysis via Roboflow AI model
+- Fast responses through asynchronous processing
 
-### 2. 날씨 통합
+### 2. Weather Integration
 
-- OpenWeatherMap API 연동
-- 실시간 날씨 정보 및 경고
-- 소 사육에 영향을 주는 날씨 조건 분석
-- 위치 기반 날씨 데이터
+- OpenWeatherMap API integration
+- Real-time weather data and alerts
+- Weather condition analysis for cattle farming impact
+- Location-based weather data
 
-### 3. 알림 시스템
+### 3. Alert System
 
-- 이상 행동 감지 시 자동 알림
-- 날씨 경고 알림
-- 소 미감지 알림
-- 실시간 알림 생성
+- Automatic alerts on abnormal behavior detection
+- Weather warning alerts
+- No-cattle-detected alerts
+- Real-time alert generation
 
-### 4. 데이터 분석
+### 4. Data Analysis
 
-- 소 개체 수 추적
-- 이상 행동 패턴 분석
-- 날씨별 분석 결과 통계
-- 시간대별 패턴 분석
+- Cattle count tracking
+- Abnormal behavior pattern analysis
+- Weather-based analysis statistics
+- Time-based pattern analysis
 
-### 5. 보안
+### 5. Security
 
-- 간단한 패스워드 기반 인증
-- JWT 토큰 관리
-- 파일 업로드 보안
+- Simple password-based authentication
+- JWT token management
+- Secure file upload handling
 - Rate limiting
 
-## 🧪 개발 모드
+## 🧪 Development Mode
 
-개발 모드에서는 다음 기능들이 활성화됩니다:
+The following features are enabled in development mode:
 
-- **모킹 데이터**: API 키가 없어도 모킹 데이터로 테스트 가능
-- **상세 로깅**: 모든 요청과 응답이 로그 파일에 기록
-- **에러 스택 트레이스**: 개발 환경에서 상세한 에러 정보 제공
-- **Hot Reload**: nodemon을 통한 자동 서버 재시작
+- **Mock data**: test without real API keys
+- **Detailed logging**: all requests and responses are written to log files
+- **Error stack traces**: detailed error information in development
+- **Hot reload**: automatic server restart via nodemon
 
-## 📝 로그 시스템
+## 📝 Logging System
 
-모든 API 요청과 시스템 이벤트가 `logs/` 디렉토리에 일별로 기록됩니다:
+All API requests and system events are logged daily in the `logs/` directory:
 
-- `YYYY-MM-DD.log` - 일별 로그 파일
-- 로그 레벨: INFO, WARN, ERROR, DEBUG
-- 구조화된 로그 형식
+- `YYYY-MM-DD.log` - daily log file
+- Log levels: INFO, WARN, ERROR, DEBUG
+- Structured log format
 
-## 🔮 향후 계획
+## 🔮 Roadmap
 
 ### Phase 2 (Q2 2024)
 
-- [ ] 사운드 분석 기능 구현
-- [ ] 실시간 스트리밍 지원
-- [ ] 모바일 앱 API
-- [ ] 고급 알림 시스템
+- [ ] Implement sound analysis feature
+- [ ] Add real-time streaming support
+- [ ] Build mobile app API
+- [ ] Enhance alert system
 
 ### Phase 3 (Q3 2024)
 
-- [ ] 머신러닝 모델 개선
-- [ ] 예측 분석 기능
-- [ ] 대시보드 API
-- [ ] 사용자 관리 시스템
+- [ ] Improve machine learning model
+- [ ] Add predictive analytics
+- [ ] Build dashboard API
+- [ ] Add user management system
 
-## 🐛 문제 해결
+## 🐛 Troubleshooting
 
-### MongoDB 연결 실패
+### MongoDB connection failure
 
 ```bash
-# MongoDB 상태 확인
+# Check MongoDB status
 brew services list | grep mongodb
 
-# MongoDB 재시작
+# Restart MongoDB
 brew services restart mongodb-community
 ```
 
-### 포트 충돌
+### Port conflict
 
 ```bash
-# 포트 사용 확인
+# Check port usage
 lsof -i :5000
 
-# 다른 포트 사용
+# Use a different port
 PORT=5001 npm run dev
 ```
 
-### 파일 업로드 실패
+### File upload failure
 
-- 파일 크기 제한 확인
-- 지원되는 파일 형식 확인
-- 업로드 디렉토리 권한 확인
+- Check file size limit
+- Verify supported file formats
+- Check upload directory permissions
 
-## 📞 지원
+## 📞 Support
 
-문제가 발생하면 다음을 확인하세요:
+If you run into issues, check the following:
 
-1. 로그 파일 확인 (`logs/` 디렉토리)
-2. 환경 변수 설정 확인
-3. MongoDB 연결 상태 확인
-4. API 키 유효성 확인
+1. Log files (`logs/` directory)
+2. Environment variable configuration
+3. MongoDB connection status
+4. API key validity
 
-## �� 라이선스
+## 📄 License
 
 MIT License
